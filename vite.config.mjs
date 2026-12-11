@@ -7,7 +7,10 @@ import {cjsNamedExports} from './vite-plugins/cjs-named-exports.mjs';
 // @why packager 是多目标应用：website（Svelte SPA）、scaffolding（导出器脚本）、
 // node（Node API）。由 build 脚本用 BUILD_TARGET 指定，逐个构建。
 const target = process.env.BUILD_TARGET || 'website';
-const commonPlugins = [webpackInlineLoaderCompat(), jsonImport(), cjsNamedExports()];
+// @why jsonImport 是 Vite 8 专用插件；packager 用 Vite 4（兼容 Svelte 3），
+// 其 JSON 处理是内置的，只需给 website 挂 commonPlugins。
+const inlinePlugins = [webpackInlineLoaderCompat(), cjsNamedExports()];
+const commonPlugins = [...inlinePlugins, jsonImport()];
 
 let config;
 if (target === 'website') {
@@ -17,7 +20,7 @@ if (target === 'website') {
     };
 } else if (target === 'scaffolding') {
     config = {
-        plugins: commonPlugins,
+        plugins: inlinePlugins,
         build: {
             outDir: 'dist', emptyOutDir: false,
             lib: {
@@ -33,7 +36,7 @@ if (target === 'website') {
     };
 } else {
     config = {
-        plugins: commonPlugins,
+        plugins: inlinePlugins,
         build: {
             outDir: 'dist', emptyOutDir: false,
             lib: {
