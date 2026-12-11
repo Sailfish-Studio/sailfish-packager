@@ -8,7 +8,7 @@
   "scripts": {
     "start": "webpack serve",
     "clean": "rimraf dist",
-    "build": "npm run clean && webpack",
+    "build": "vite build && BUILD_TARGET=scaffolding vite build && BUILD_TARGET=node vite build",
     "build-prod": "cross-env NODE_ENV=production npm run build",
     "watch": "webpack --watch",
     "build-standalone": "cross-env STANDALONE=1 npm run build && node src/build/generate-standalone.js",
@@ -39,6 +39,7 @@
     "@sailfish/storage": "github:Sailfish-Studio/sailfish-storage#master",
     "@sailfish/svg": "github:Sailfish-Studio/sailfish-svg#master",
     "@sailfish/vm": "github:Sailfish-Studio/sailfish-vm#master",
+    "@sveltejs/vite-plugin-svelte": "2.5.3",
     "babel-loader": "^8.2.3",
     "copy-webpack-plugin": "^6.4.1",
     "cross-env": "^10.1.0",
@@ -49,9 +50,10 @@
     "raw-loader": "^4.0.2",
     "rimraf": "^2.7.1",
     "style-loader": "^2.0.0",
-    "svelte": "^3.44.3",
+    "svelte": "3.59.2",
     "svelte-loader": "^3.1.2",
     "url-loader": "^4.1.1",
+    "vite": "4",
     "webpack": "4.47.0",
     "webpack-bundle-analyzer": "^4.5.0",
     "webpack-cli": "^4.9.1",
@@ -62,5 +64,6 @@
     "webpack@4.47.0": {
       "terser-webpack-plugin": "^4.2.3"
     }
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }
