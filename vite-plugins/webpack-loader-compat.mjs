@@ -108,7 +108,7 @@ export const webpackInlineLoaderCompat = () => ({
         // @constraint 模块格式必须跟源文件保持一致：这几个包是纯 CommonJS，
         // 返回 export default 会让 require() 拿到 {default: ...} 而不是字符串本身，
         // 症状是运行时报 "xxx.replace is not a function" 之类的类型错误。
-        const isCjsPackage = true; // 独立仓源码为 CJS，inline loader 调用方也在 CJS 中
+        const isCjsPackage = file.includes(`${path.sep}node_modules${path.sep}`); // @why packager 源码是 ESM(import)，只有 node_modules 里的依赖才是 CJS
         const wrap = isCjsPackage
             ? value => `module.exports = ${JSON.stringify(value)};`
             : value => `export default ${JSON.stringify(value)};`;

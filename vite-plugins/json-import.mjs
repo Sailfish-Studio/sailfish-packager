@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 /**
  * dev 模式下的 JSON 导入支持。
  *
@@ -17,6 +18,17 @@
 export const jsonImport = () => ({
     name: 'sailfish:json-import',
     enforce: 'pre',
+
+    load (id) {
+        const clean = id.split('?')[0];
+        if (!clean.endsWith('.json') || clean.includes('/node_modules/') || clean.includes('/static/')) return null;
+        try {
+            const code = JSON.parse(fs.readFileSync(clean, 'utf8'));
+            return `export default ${JSON.stringify(code)};`;
+        } catch (e) {
+            return null;
+        }
+    },
 
     transform (code, id) {
         const clean = id.split('?')[0];
