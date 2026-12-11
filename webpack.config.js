@@ -59,12 +59,9 @@ const makeScaffolding = ({full}) => ({
         loader: 'babel-loader',
         include: [
           path.resolve(__dirname, 'src'),
-          // @why 包被 pnpm 链接到 node_modules，但 webpack 解析出的真实路径在
-          // ../../packages/* 下，不匹配下面的 node_modules/scratch-* 正则。
-          // 漏掉它们会导致可选链、空值合并等语法直接报 Module parse failed。
-          ...['vm', 'render', 'svg', 'storage', 'audio']
-            .map((name) => path.resolve(__dirname, '../../packages', name, 'src'))
-            .filter((dir) => fs.existsSync(dir)),
+          // @why 拆仓后 @sailfish/* 由 github 依赖装进 node_modules，源码含可选链等语法，
+          // 必须交给 babel 转译，否则 webpack4 parser 直接报 Module parse failed。
+          /node_modules[\\/]@sailfish[\\/][^\\/]+[\\/]src/,
           /node_modules[\\/]scratch-[^\\/]+[\\/]src/
         ],
         options: {
@@ -73,7 +70,7 @@ const makeScaffolding = ({full}) => ({
         }
       },
       {
-        test: /\.(svg|png)$/i,
+        test: /\.(svg|png|wav)$/i,
         use: [{
           loader: 'url-loader'
         }]
