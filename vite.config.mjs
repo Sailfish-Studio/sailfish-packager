@@ -4,49 +4,42 @@ import {webpackInlineLoaderCompat} from './vite-plugins/webpack-loader-compat.mj
 import {jsonImport} from './vite-plugins/json-import.mjs';
 import {cjsNamedExports} from './vite-plugins/cjs-named-exports.mjs';
 
-// @why packager 是多目标应用：website（Svelte SPA）、scaffolding（导出器脚本）、
-// node（Node API）。由 build 脚本用 BUILD_TARGET 指定，逐个构建。
+// @why packager 是多目标应用，构建脚本用 BUILD_TARGET 逐个调用：
+// website(Svelte SPA) / scaffolding-full / addons / node(Node API)。
+// 拆成单入口是为了让 scaffolding 产物保持 IIFE（多入口 + IIFE 被 Rollup 禁止）。
 const target = process.env.BUILD_TARGET || 'website';
-// @why jsonImport 是 Vite 8 专用插件；packager 用 Vite 4（兼容 Svelte 3），
-// 其 JSON 处理是内置的，只需给 website 挂 commonPlugins。
 const inlinePlugins = [webpackInlineLoaderCompat(), cjsNamedExports()];
-const commonPlugins = [...inlinePlugins, jsonImport()];
 
 let config;
 if (target === 'website') {
     config = {
-        plugins: [svelte(), ...commonPlugins],
+        plugins: [svelte(), ...inlinePlugins],
         build: {outDir: 'dist', emptyOutDir: false}
     };
-} else if (target === 'scaffolding') {
+} else if (target === 'scaffolding-full') {
     config = {
         plugins: inlinePlugins,
         build: {
             outDir: 'dist', emptyOutDir: false,
-            lib: {
-                entry: {
-                    'scaffolding-full': 'src/scaffolding/export.js',
-                    addons: 'src/addons/index.js'
-                },
-                formats: ['iife'],
-                name: 'P4'
-            },
-            rollupOptions: {output: {entryFileNames: 'scaffolding/[name].js'}}
+            lib: {entry: 'src/scaffolding/export.js', formats: ['iife'], name: 'P4', fileName: () => 'scaffolding/scaffolding-full.js'}
+        }
+    };
+} else if (target === 'addons') {
+    config = {
+        plugins: inlinePlugins,
+        build: {
+            outDir: 'dist', emptyOutDir: false,
+            lib: {entry: 'src/addons/index.js', formats: ['iife'], name: 'P4Addons', fileName: () => 'scaffolding/addons.js'}
         }
     };
 } else {
+    // node 目标 import locales/*.json，需要 jsonImport 保证 default 导出。
     config = {
-        plugins: inlinePlugins,
+        plugins: [...inlinePlugins, jsonImport()],
         build: {
             outDir: 'dist', emptyOutDir: false,
-            lib: {
-                entry: 'src/packager/node/export.js',
-                formats: ['cjs'],
-                fileName: () => 'packager.js'
-            },
-            rollupOptions: {
-                external: ['@turbowarp/jszip', '@turbowarp/sbdl', '@fiahfy/icns', 'cross-fetch', 'sha.js']
-            }
+            lib: {entry: 'src/packager/node/export.js', formats: ['cjs'], fileName: () => 'packager.js'},
+            rollupOptions: {external: ['@turbowarp/jszip', '@turbowarp/sbdl', '@fiahfy/icns', 'cross-fetch', 'sha.js']}
         }
     };
 }
