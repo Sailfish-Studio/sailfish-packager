@@ -3,12 +3,13 @@ import {svelte} from '@sveltejs/vite-plugin-svelte';
 import {webpackInlineLoaderCompat} from './vite-plugins/webpack-loader-compat.mjs';
 import {jsonImport} from './vite-plugins/json-import.mjs';
 import {cjsNamedExports} from './vite-plugins/cjs-named-exports.mjs';
+import {unstructure} from './vite-plugins/unstructure.mjs';
 
 // @why packager 是多目标应用，构建脚本用 BUILD_TARGET 逐个调用：
 // website(Svelte SPA) / scaffolding-full / addons / node(Node API)。
 // 拆成单入口是为了让 scaffolding 产物保持 IIFE（多入口 + IIFE 被 Rollup 禁止）。
 const target = process.env.BUILD_TARGET || 'website';
-const inlinePlugins = [webpackInlineLoaderCompat(), cjsNamedExports()];
+const inlinePlugins = [unstructure(), webpackInlineLoaderCompat(), cjsNamedExports()];
 
 let config;
 if (target === 'website') {
