@@ -1,9 +1,9 @@
 <script>
   import Section from './Section.svelte';
-  import {_} from '../locales/index.js';
+  import {_} from '../locales/index.ts';
   import {getJSZip} from '../packager/packager.js';
-  import downloadURL from './download-url.js';
-  import {isChromeOS} from './environment.js';
+  import downloadURL from './download-url.ts';
+  import {isChromeOS} from './environment.ts';
 
   export let name;
   export let url;

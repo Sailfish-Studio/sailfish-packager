@@ -1,6 +1,6 @@
 <script>
   import {createEventDispatcher} from 'svelte';
-  import {_} from '../locales/index.js';
+  import {_} from '../locales/index.ts';
   import icon from './reset.svg';
 
   const dispatch = createEventDispatcher();

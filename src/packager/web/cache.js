@@ -1,5 +1,5 @@
-import largeAssets from '../large-assets.js';
-import {buildId} from '../build-id.js';
+import largeAssets from '../large-assets.ts';
+import {buildId} from '../build-id.ts';
 import Database from '../../common/idb.js';
 
 const DATABASE_NAME = 'p4-large-assets';

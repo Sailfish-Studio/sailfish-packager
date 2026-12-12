@@ -1,17 +1,17 @@
 <script>
   import {onMount, tick} from 'svelte';
-  import {_} from '../locales/index.js';
+  import {_} from '../locales/index.ts';
   import Section from './Section.svelte';
   import Button from './Button.svelte';
   import DropArea from './DropArea.svelte';
   import ComplexMessage from './ComplexMessage.svelte';
   import ImportingProject from './ImportProject.svelte';
-  import writablePersistentStore from './persistent-store.js';
-  import {progress, currentTask} from './stores.js';
-  import {UserError} from '../common/errors.js';
-  import getProjectMetadata from './get-project-metadata.js';
+  import writablePersistentStore from './persistent-store.ts';
+  import {progress, currentTask} from './stores.ts';
+  import {UserError} from '../common/errors.ts';
+  import getProjectMetadata from './get-project-metadata.ts';
   import loadProject from '../packager/load-project.js';
-  import {extractProjectId, isValidURL, getTitleFromURL} from './url-utils.js';
+  import {extractProjectId, isValidURL, getTitleFromURL} from './url-utils.ts';
   import Task from './task.js';
   import importExternalProject from './import-external-project.js';
 
@@ -240,7 +240,7 @@
           <input type="text" value={getDisplayedProjectURL()} spellcheck="false" on:keypress={submitOnEnter} on:input={handleInput} on:focus={handleFocus}>
         {/if}
       </div>
-      <!-- TurboWarp Desktop looks for the file-input-option class for special handling, so be careful when modifying this. -->
+      <!-- Sailfish Studio Desktop looks for the file-input-option class for special handling, so be careful when modifying this. -->
       <div class="option file-input-option">
         <label>
           <input type="radio" name="project-type" bind:group={$type} value="file">
@@ -271,8 +271,8 @@
           message={$_('select.unsharedProjectsMore')}
           values={{
             link: {
-              text: 'https://docs.turbowarp.org/unshared-projects',
-              href: 'https://docs.turbowarp.org/unshared-projects',
+              text: 'https://docs.sailfish.studio/unshared-projects',
+              href: 'https://docs.sailfish.studio/unshared-projects',
               newTab: true
             }
           }}

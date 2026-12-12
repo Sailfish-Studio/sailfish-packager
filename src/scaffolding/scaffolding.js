@@ -10,7 +10,7 @@ import {ListMonitor, VariableMonitor} from './monitor.js';
 import ControlBar from './control-bar.js';
 import {isValidListValue, isValidVariableValue} from './verify-value.js';
 import defaultMessages from './messages.json';
-import styles from './style.css';
+import styles from './style.module.css';
 
 const getEventXY = (e) => {
   if (e.touches && e.touches[0]) {
@@ -336,7 +336,7 @@ class Scaffolding extends EventTarget {
     if (this.vm.runtime.cloudOptions) {
       this.vm.runtime.cloudOptions.limit = Infinity;
     }
-    // TODO: remove when https://github.com/TurboWarp/packager/issues/213 is fixed
+    // TODO: remove when https://github.com/Sailfish-Studio/packager/issues/213 is fixed
     this.vm.on('STAGE_SIZE_CHANGED', (width, height) => {
       if (this.width !== width || this.height !== height) {
         this.width = width;

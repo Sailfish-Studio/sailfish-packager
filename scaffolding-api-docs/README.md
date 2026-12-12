@@ -55,13 +55,13 @@ You can only load one version of Scaffolding on a page, but you can create as ma
 
 ```html
 <!-- for scaffolding-min: -->
-<script src="https://cdn.jsdelivr.net/npm/@turbowarp/packager@0.0.0/dist/scaffolding/scaffolding-min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@sailfish/packager@0.0.0/dist/scaffolding/scaffolding-min.js"></script>
 
 <!-- for scaffolding-full -->
-<script src="https://cdn.jsdelivr.net/npm/@turbowarp/packager@0.0.0/dist/scaffolding/scaffolding-full.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@sailfish/packager@0.0.0/dist/scaffolding/scaffolding-full.js"></script>
 ```
 
-Replace `0.0.0` with the latest release from https://github.com/TurboWarp/packager/releases, for example `1.0.0`.
+Replace `0.0.0` with the latest release from https://github.com/Sailfish-Studio/packager/releases, for example `1.0.0`.
 
 DO NOT use versions like `@1` or `@latest` -- your website will break if (when) Scaffolding's API changes!
 
@@ -70,20 +70,20 @@ If you don't want to use a CDN, you can download the JS file linked by the scrip
 ### From npm
 
 ```bash
-npm install --save-exact @turbowarp/packager
+npm install --save-exact @sailfish/packager
 ```
 
 ```js
 // for scaffolding-min:
-require('@turbowarp/packager/dist/scaffolding/scaffolding-min.js');
+require('@sailfish/packager/dist/scaffolding/scaffolding-min.js');
 // for scaffolding-full:
-require('@turbowarp/packager/dist/scaffolding/scaffolding-full.js');
+require('@sailfish/packager/dist/scaffolding/scaffolding-full.js');
 
 // or, if you prefer ES6 imports,
 // for scaffolding-min:
-import '@turbowarp/packager/dist/scaffolding/scaffolding-min.js';
+import '@sailfish/packager/dist/scaffolding/scaffolding-min.js';
 // for scaffolding-full:
-import '@turbowarp/packager/dist/scaffolding/scaffolding-full.js';
+import '@sailfish/packager/dist/scaffolding/scaffolding-full.js';
 ```
 
 Note that regardless of how you import Scaffolding, it is exported on `window.Scaffolding`, not on the module. This is strange and weird; it may change in the future.
@@ -163,7 +163,7 @@ Downloading shared Scratch projects can be done manually with something like thi
 
 ```js
 const id = '437419376';
-const projectMetadata = await (await fetch(`https://trampoline.turbowarp.org/api/projects/${id}`)).json();
+const projectMetadata = await (await fetch(`https://trampoline.sailfish.studio/api/projects/${id}`)).json();
 const token = projectMetadata.project_token;
 const projectData = await (await fetch(`https://projects.scratch.mit.edu/${id}?token=${token}`)).arrayBuffer();
 ```
@@ -306,7 +306,7 @@ scaffolding.vm.setRuntimeOptions({fencing: false, miscLimits: false, maxClones: 
 
 // Load custom extension
 // Do this before calling loadProject() for best results.
-scaffolding.vm.extensionManager.loadExtensionURL('https://extensions.turbowarp.org/fetch.js');
+scaffolding.vm.extensionManager.loadExtensionURL('https://extensions.sailfish.studio/fetch.js');
 
 // Do something when the project stops
 vm.runtime.on('PROJECT_RUN_STOP', () => {

@@ -1,5 +1,5 @@
 <script>
-  import {_} from '../locales/index.js';
+  import {_} from '../locales/index.ts';
   import {fade} from 'svelte/transition';
   import ComplexMessage from './ComplexMessage.svelte';
   import Section from './Section.svelte';
@@ -9,8 +9,8 @@
   import Progress from './Progress.svelte';
   import Modals from './Modals.svelte';
   import News from './News.svelte';
-  import {progress, theme, error} from './stores.js';
-  import {isSupported, isSafari, isStandalone, version} from './environment.js';
+  import {progress, theme, error} from './stores.ts';
+  import {isSupported, isSafari, isStandalone, version} from './environment.ts';
   import {
     APP_NAME,
     FEEDBACK_PRIMARY,
@@ -20,7 +20,7 @@
     WEBSITE,
     DONATE,
     PRIVACY_POLICY
-  } from '../packager/brand.js';
+  } from '../packager/brand.ts';
 
   let projectData;
 
@@ -149,7 +149,7 @@
           values={{
             embedding: {
               text: $_('p4.description2-embedding'),
-              href: 'https://docs.turbowarp.org/embedding'
+              href: 'https://docs.sailfish.studio/embedding'
             }
           }}
         />
@@ -236,7 +236,7 @@
       {/if}
     </div>
     <div>
-      <a href="https://docs.turbowarp.org/packager">{$_('p4.documentation')}</a>
+      <a href="https://docs.sailfish.studio/packager">{$_('p4.documentation')}</a>
     </div>
     <div>
       <SelectTheme />

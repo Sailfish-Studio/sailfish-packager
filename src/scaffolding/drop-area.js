@@ -1,5 +1,5 @@
-import styles from './style.css';
-import {readAsText} from '../common/readers.js';
+import styles from './style.module.css';
+import {readAsText} from '../common/readers.ts';
 
 class DropArea {
   constructor (el, callback) {

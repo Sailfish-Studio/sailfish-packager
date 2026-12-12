@@ -1,6 +1,6 @@
 <script>
-  import {theme} from './stores.js';
-  import {_} from '../locales/index.js';
+  import {theme} from './stores.ts';
+  import {_} from '../locales/index.ts';
 </script>
 
 <select bind:value={$theme}>

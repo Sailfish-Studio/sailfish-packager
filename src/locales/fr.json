@@ -97,7 +97,7 @@
     "p4": {
         "browserNotSupported": "Navigateur non supporté",
         "browserNotSupportedDescription": "Mettez à jour votre navigateur.",
-        "cannotAccessProject": "Impossible d'accéder au token du projet. Cela signifie probablement que le projet n'est pas partagé, n'a jamais existé, que l'ID est invalide ou que votre réseau bloque turbowarp.org.",
+        "cannotAccessProject": "Impossible d'accéder au token du projet. Cela signifie probablement que le projet n'est pas partagé, n'a jamais existé, que l'ID est invalide ou que votre réseau bloque sailfish.studio.",
         "cannotAccessProjectCaching": "Si ce projet a été partagé récemment, cela peut prendre quelques minutes pour que ce message disparaisse.",
         "close": "Fermer",
         "description1": "Convertit les projets Scratch en fichiers HTML, archives zip ou programmes exécutables pour Windows, macOS et Linux.",

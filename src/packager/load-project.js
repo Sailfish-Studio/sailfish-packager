@@ -1,6 +1,6 @@
-import {readAsArrayBuffer} from '../common/readers.js';
-import request from '../common/request.js';
-import {AbortError} from '../common/errors.js';
+import {readAsArrayBuffer} from '../common/readers.ts';
+import request from '../common/request.ts';
+import {AbortError} from '../common/errors.ts';
 
 const downloadProject = async (buffer, progressCallback) => {
   const controller = typeof AbortController === 'function' && new AbortController();

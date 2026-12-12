@@ -92,6 +92,13 @@ export const cjsNamedExports = () => ({
             return null;
         }
 
+        // @why 依赖已改为 ESM 直发源码后（现代 org 包），目标文件自带 export，
+        // 再包装会生成重复的 `export default`，Rolldown 报 PARSE_ERROR。
+        // 只有真正的 CJS（module.exports）才需要互操作补齐。
+        if (!spec.assetRequire && /\bexport\s+(default|const|function|class|\{)/.test(code)) {
+            return null;
+        }
+
         if (spec.assetRequire) {
             // @why 上游靠 webpack loader 把 .hex 转成 URL，Vite 用 ?url 等价。
             // @constraint 必须用绝对路径：虚拟 id 不在真实目录里，相对路径会

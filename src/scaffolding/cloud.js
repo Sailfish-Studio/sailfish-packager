@@ -120,7 +120,7 @@ class WebSocketProvider {
   }
 
   openConnection () {
-    // clouddata.turbowarp.org will refuse, but other servers might allow it, so let it through anyways
+    // clouddata.sailfish.studio will refuse, but other servers might allow it, so let it through anyways
     if (!this.projectId) {
       console.warn('Project ID is empty. Cloud variable connection is unlikely to work.');
     }
@@ -168,7 +168,7 @@ class WebSocketProvider {
   }
 
   onclose (e) {
-    // https://github.com/TurboWarp/cloud-server/blob/master/doc/protocol.md#status-codes
+    // https://github.com/Sailfish-Studio/cloud-server/blob/master/doc/protocol.md#status-codes
     if (e && e.code === 4002) {
       console.log('Username is invalid; not reconnecting.');
       return;

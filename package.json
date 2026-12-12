@@ -4,18 +4,34 @@
   "description": "Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.",
   "author": "Sailfish Studio",
   "license": "MPL-2.0",
-  "main": "dist/packager.js",
+  "type": "module",
+  "main": "./src/packager/node/export.ts",
+  "module": "./src/packager/node/export.ts",
+  "types": "./src/packager/node/export.ts",
+  "exports": {
+    ".": {
+      "types": "./src/packager/node/export.ts",
+      "import": "./src/packager/node/export.ts",
+      "default": "./src/packager/node/export.ts"
+    }
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
-    "clean": "rimraf dist",
+    "dev": "vite",
+    "preview": "vite preview",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "BUILD_TARGET=website vite build && BUILD_TARGET=scaffolding-full vite build && BUILD_TARGET=addons vite build",
-    "build-prod": "cross-env NODE_ENV=production npm run build",
-    "build-standalone": "cross-env STANDALONE=1 npm run build && node src/build/generate-standalone.js",
-    "build-standalone-prod": "cross-env NODE_ENV=production npm run build-standalone",
+    "build-prod": "NODE_ENV=production bun run build",
     "build-node": "BUILD_TARGET=node vite build",
-    "build-node-prod": "cross-env NODE_ENV=production npm run build-node",
-    "test": "node --test \"test/**/*.test.js\"",
-    "prepublishOnly": "npm run test && npm run build-node-prod && node src/build/nodejs/update-readme.js node",
-    "postpublish": "node src/build/nodejs/update-readme.js restore"
+    "build-node-prod": "NODE_ENV=production bun run build-node",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "keywords": [
     "scratch",
@@ -23,31 +39,24 @@
   ],
   "dependencies": {
     "@fiahfy/icns": "^0.0.7",
-    "@sailfish/sbdl": "github:Sailfish-Studio/sailfish-sbdl#main",
-    "cross-fetch": "^4.1.0",
-    "sha.js": "^2.4.11",
     "@sailfish/json": "github:Sailfish-Studio/sailfish-json#main",
-    "@sailfish/jszip": "github:Sailfish-Studio/sailfish-jszip#main"
+    "@sailfish/jszip": "github:Sailfish-Studio/sailfish-jszip#main",
+    "@sailfish/sbdl": "github:Sailfish-Studio/sailfish-sbdl#main",
+    "sha.js": "^2.4.12"
   },
   "devDependencies": {
-    "@babel/core": "^7.16.5",
-    "@babel/preset-env": "^7.16.5",
     "@sailfish/audio": "github:Sailfish-Studio/sailfish-audio#master",
     "@sailfish/render": "github:Sailfish-Studio/sailfish-render#master",
     "@sailfish/storage": "github:Sailfish-Studio/sailfish-storage#master",
     "@sailfish/svg": "github:Sailfish-Studio/sailfish-svg#master",
     "@sailfish/vm": "github:Sailfish-Studio/sailfish-vm#master",
-    "@sveltejs/vite-plugin-svelte": "2.5.3",
-    "fastestsmallesttextencoderdecoder": "^1.0.22",
-    "rimraf": "^2.7.1",
-    "svelte": "3.59.2",
-    "svelte-loader": "^3.1.2",
-    "vite": "4",
-    "webpack-bundle-analyzer": "^4.5.0"
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^26.6.12",
+    "oxlint": "^1.97.0",
+    "svelte": "^5.60.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
-  "overrides": {
-    "webpack@4.47.0": {
-      "terser-webpack-plugin": "^4.2.3"
-    }
-  }
+  "packageManager": "bun@1.4.5"
 }

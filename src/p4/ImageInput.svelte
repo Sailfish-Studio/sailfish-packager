@@ -1,5 +1,5 @@
 <script>
-  import {_} from '../locales/index.js';
+  import {_} from '../locales/index.ts';
   import DropArea from './DropArea.svelte';
 
   const ACCEPT = [

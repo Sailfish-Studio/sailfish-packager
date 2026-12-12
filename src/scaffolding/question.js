@@ -1,5 +1,5 @@
 import DropArea from './drop-area.js';
-import styles from './style.css';
+import styles from './style.module.css';
 
 class Question {
   constructor (parent, text) {

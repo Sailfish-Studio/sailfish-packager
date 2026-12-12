@@ -1,5 +1,5 @@
 <script>
-  import {ACCENT_COLOR} from '../packager/brand.js';
+  import {ACCENT_COLOR} from '../packager/brand.ts';
   export let secondary;
   export let dangerous;
   export let text;

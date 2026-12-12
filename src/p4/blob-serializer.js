@@ -1,5 +1,5 @@
-import {readAsArrayBuffer} from '../common/readers.js';
-import {encode, decode} from './base64.js';
+import {readAsArrayBuffer} from '../common/readers.ts';
+import {encode, decode} from './base64.ts';
 
 const BLOB_IDENTIFIER = '__isBlob';
 

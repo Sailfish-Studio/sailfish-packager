@@ -1,4 +1,4 @@
-import styles from './style.css';
+import styles from './style.module.css';
 
 class ControlBar {
   constructor () {

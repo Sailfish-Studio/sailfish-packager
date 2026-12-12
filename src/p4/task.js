@@ -1,6 +1,6 @@
 import {EventTarget} from '../common/event-target.js';
-import {AbortError} from '../common/errors.js';
-import {progress, error, currentTask} from './stores.js';
+import {AbortError} from '../common/errors.ts';
+import {progress, error, currentTask} from './stores.ts';
 
 class Task extends EventTarget {
   constructor () {

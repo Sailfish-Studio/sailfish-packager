@@ -1,7 +1,7 @@
 import ContextMenu from './context-menu.js';
 import DropArea from './drop-area.js';
-import styles from './style.css';
-import {readAsText} from '../common/readers.js';
+import styles from './style.module.css';
+import {readAsText} from '../common/readers.ts';
 import downloadBlob from './download.js';
 import {safeStringify} from './safe-stringify.js';
 

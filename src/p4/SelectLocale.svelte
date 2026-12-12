@@ -1,5 +1,5 @@
 <script>
-  import {locale, localeNames} from '../locales/index.js';
+  import {locale, localeNames} from '../locales/index.ts';
 </script>
 
 <select bind:value={$locale}>

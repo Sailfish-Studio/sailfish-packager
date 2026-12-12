@@ -1,10 +1,10 @@
 <script>
-  import {_} from '../locales/index.js';
+  import {_} from '../locales/index.ts';
 
   export let slug;
   export let href;
 
-  const link = slug ? `https://docs.turbowarp.org/${slug}` : href;
+  const link = slug ? `https://docs.sailfish.studio/${slug}` : href;
 </script>
 
 <style>

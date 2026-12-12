@@ -150,7 +150,7 @@
     "p4": {
         "browserNotSupported": "ブラウザはサポートしていません",
         "browserNotSupportedDescription": "お使いのブラウザをアップデートしてください。",
-        "cannotAccessProject": "プロジェクトのトークンにアクセスできません。これは、プロジェクトが共有されていない、存在しなかった、IDが無効であること、またはあなたのネットワークがturbowarp.orgにブロックされているを意味します。",
+        "cannotAccessProject": "プロジェクトのトークンにアクセスできません。これは、プロジェクトが共有されていない、存在しなかった、IDが無効であること、またはあなたのネットワークがsailfish.studioにブロックされているを意味します。",
         "cannotAccessProjectCaching": "プロジェクトが最近共有された場合、このメッセージが消えるまで数分かかることがあります。",
         "close": "閉じる",
         "description1": "Scratchプロジェクトを、HTMLファイル、ZIPファイルや、Windows、macOS、Linux用の実行形式プログラムに変換します。",

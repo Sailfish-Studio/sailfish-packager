@@ -1,16 +1,16 @@
 import {EventTarget, CustomEvent} from '../common/event-target.js';
-import sha256 from './sha256.js';
-import escapeXML from '../common/escape-xml.js';
-import largeAssets from './large-assets.js';
-import request from '../common/request.js';
-import pngToAppleICNS from './icns.js';
-import {buildId, verifyBuildId} from './build-id.js';
-import {encode} from './base85.js';
-import {parsePlist, generatePlist} from './plist.js';
-import {APP_NAME, WEBSITE, COPYRIGHT_NOTICE, ACCENT_COLOR} from './brand.js';
-import {OutdatedPackagerError} from '../common/errors.js';
-import {darken} from './colors.js';
-import {Adapter} from './adapter.js';
+import sha256 from './sha256.ts';
+import escapeXML from '../common/escape-xml.ts';
+import largeAssets from './large-assets.ts';
+import request from '../common/request.ts';
+import pngToAppleICNS from './icns.ts';
+import {buildId, verifyBuildId} from './build-id.ts';
+import {encode} from './base85.ts';
+import {parsePlist, generatePlist} from './plist.ts';
+import {APP_NAME, WEBSITE, COPYRIGHT_NOTICE, ACCENT_COLOR} from './brand.ts';
+import {OutdatedPackagerError} from '../common/errors.ts';
+import {darken} from './colors.ts';
+import {Adapter} from './adapter.ts';
 import encodeBigString from './encode-big-string.js';
 
 const PROGRESS_LOADED_SCRIPTS = 0.1;
@@ -136,7 +136,7 @@ const generateChromiumLicenseHTML = (licenses) => {
 const CFBundleIdentifier = 'CFBundleIdentifier';
 // Even if you fork the packager, you shouldn't change this string unless you want packaged macOS apps
 // to lose all their data.
-const bundleIdentifierPrefix = 'org.turbowarp.packager.userland.';
+const bundleIdentifierPrefix = 'org.sailfish.packager.userland.';
 
 // CFBundleName is displayed in the menu bar.
 // I'm not actually sure where CFBundleDisplayName is displayed.
@@ -755,7 +755,7 @@ app.on('session-created', (session) => {
     });
   });
 
-  const referer = 'https://packager.turbowarp.org/referer.html#' + app.getName();
+  const referer = 'https://packager.sailfish.studio/referer.html#' + app.getName();
   session.webRequest.onBeforeSendHeaders((details, callback) => {
     callback({
       requestHeaders: {
@@ -995,12 +995,12 @@ cd "$(dirname "$0")"
   }
 
   makeWebSocketProvider () {
-    // If using the default turbowarp.org server, we'll add a fallback for the turbowarp.xyz alias.
-    // This helps work around web filters as turbowarp.org can be blocked for games and turbowarp.xyz uses
+    // If using the default sailfish.studio server, we'll add a fallback for the sailfish.studio alias.
+    // This helps work around web filters as sailfish.studio can be blocked for games and sailfish.studio uses
     // a problematic TLD. These are the same server and same variables, just different domain.
-    const cloudHost = this.options.cloudVariables.cloudHost === 'wss://clouddata.turbowarp.org' ? [
-      'wss://clouddata.turbowarp.org',
-      'wss://clouddata.turbowarp.xyz'
+    const cloudHost = this.options.cloudVariables.cloudHost === 'wss://clouddata.sailfish.studio' ? [
+      'wss://clouddata.sailfish.studio',
+      'wss://clouddata.sailfish.studio'
     ] : this.options.cloudVariables.cloudHost;
     return `new Scaffolding.Cloud.WebSocketProvider(${stringifyForInlineScript(cloudHost)}, ${stringifyForInlineScript(this.options.projectId)})`;
   }
@@ -1851,7 +1851,7 @@ Packager.DEFAULT_OPTIONS = () => ({
   },
   cloudVariables: {
     mode: 'ws',
-    cloudHost: 'wss://clouddata.turbowarp.org',
+    cloudHost: 'wss://clouddata.sailfish.studio',
     custom: {},
     specialCloudBehaviors: false,
     unsafeCloudBehaviors: false,

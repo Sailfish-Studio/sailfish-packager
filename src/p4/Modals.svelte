@@ -1,10 +1,10 @@
 <script>
   import Section from './Section.svelte';
   import Button from './Button.svelte';
-  import {CannotAccessProjectError, OutdatedPackagerError, UnknownNetworkError, UserError} from '../common/errors.js';
-  import {error} from './stores.js';
-  import {FEEDBACK_PRIMARY} from '../packager/brand.js';
-  import {_} from '../locales/index.js';
+  import {CannotAccessProjectError, OutdatedPackagerError, UnknownNetworkError, UserError} from '../common/errors.ts';
+  import {error} from './stores.ts';
+  import {FEEDBACK_PRIMARY} from '../packager/brand.ts';
+  import {_} from '../locales/index.ts';
   import ComplexMessage from './ComplexMessage.svelte';
 
   export let modalVisible;
@@ -127,8 +127,8 @@
             message={$_('select.unsharedProjectsMore')}
             values={{
               link: {
-                text: 'https://docs.turbowarp.org/unshared-projects',
-                href: 'https://docs.turbowarp.org/unshared-projects',
+                text: 'https://docs.sailfish.studio/unshared-projects',
+                href: 'https://docs.sailfish.studio/unshared-projects',
                 newTab: true
               }
             }}

@@ -1,6 +1,6 @@
-import {isSafari, isStandalone} from './environment.js';
-import escapeXML from '../common/escape-xml.js';
-import {_} from '../locales/index.js';
+import {isSafari, isStandalone} from './environment.ts';
+import escapeXML from '../common/escape-xml.ts';
+import {_} from '../locales/index.ts';
 
 const origin = isStandalone ? '*' : location.origin;
 

@@ -1,3 +1,5 @@
+// @note 本目录与 src/scaffolding 一样是**注入到打包产物里的模板代码**，
+// 按 MODERNIZATION.md 的例外条款保留 JavaScript 形态。
 import gamepad from './gamepad/index.js';
 import pointerlock from './pointerlock.js';
 import specialCloudBehaviors from './special-cloud-behaviors.js';
