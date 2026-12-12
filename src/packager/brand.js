@@ -30,7 +30,7 @@ If this is set to an empty string, the link is removed.
 */
 
 export const APP_NAME = 'Sailfish Studio Packager';
-export const WEBSITE = 'https://packager.turbowarp.org/';
+export const WEBSITE = 'https://github.com/Sailfish-Studio';
 export const COPYRIGHT_NOTICE = `Copyright (C) 2021-2024 Thomas Weber
 
 The Source Code Form of this program is available under the terms of the
@@ -49,4 +49,5 @@ export const FEEDBACK_SECONDARY = {
   link: 'https://github.com/DingdingOvO/Sailfish-Studio/discussions'
 };
 export const DONATE = '';
-export const PRIVACY_POLICY = 'https://turbowarp.org/privacy.html';
+// 自有隐私政策页就绪前不展示链接，避免指向不属于本项目的条款。
+export const PRIVACY_POLICY = '';

@@ -1,4 +1,4 @@
-import JSZip from '@turbowarp/jszip';
+import JSZip from '@sailfish/jszip';
 
 import {VM, Renderer, AudioEngine, BitmapAdapter} from './scratch-libraries.js';
 import Storage from './storage.js';
