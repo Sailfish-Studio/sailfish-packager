@@ -1,6 +1,6 @@
 import {writable} from 'svelte/store';
 // Standard JSON can't represent values such as Infinity, which some options use.
-import * as ExtendedJSON from '@turbowarp/json';
+import * as ExtendedJSON from '@sailfish/json';
 import merge from './merge.js';
 import serialize from './serialize.js';
 

@@ -40,7 +40,7 @@ if (target === 'website') {
         build: {
             outDir: 'dist', emptyOutDir: false,
             lib: {entry: 'src/packager/node/export.js', formats: ['cjs'], fileName: () => 'packager.js'},
-            rollupOptions: {external: ['@turbowarp/jszip', '@turbowarp/sbdl', '@fiahfy/icns', 'cross-fetch', 'sha.js']}
+            rollupOptions: {external: ['@sailfish/jszip', '@sailfish/sbdl', '@fiahfy/icns', 'cross-fetch', 'sha.js']}
         }
     };
 }
