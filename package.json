@@ -23,20 +23,20 @@
   ],
   "dependencies": {
     "@fiahfy/icns": "^0.0.7",
-    "@sailfish/sbdl": "^7.0.0",
+    "@sailfish/sbdl": "github:Sailfish-Studio/sailfish-sbdl#main",
     "cross-fetch": "^4.1.0",
     "sha.js": "^2.4.11",
-    "@sailfish/json": "workspace:*",
-    "@sailfish/jszip": "workspace:*"
+    "@sailfish/json": "github:Sailfish-Studio/sailfish-json#main",
+    "@sailfish/jszip": "github:Sailfish-Studio/sailfish-jszip#main"
   },
   "devDependencies": {
     "@babel/core": "^7.16.5",
     "@babel/preset-env": "^7.16.5",
-    "@sailfish/audio": "workspace:*",
-    "@sailfish/render": "workspace:*",
-    "@sailfish/storage": "workspace:*",
-    "@sailfish/svg": "workspace:*",
-    "@sailfish/vm": "workspace:*",
+    "@sailfish/audio": "github:Sailfish-Studio/sailfish-audio#master",
+    "@sailfish/render": "github:Sailfish-Studio/sailfish-render#master",
+    "@sailfish/storage": "github:Sailfish-Studio/sailfish-storage#master",
+    "@sailfish/svg": "github:Sailfish-Studio/sailfish-svg#master",
+    "@sailfish/vm": "github:Sailfish-Studio/sailfish-vm#master",
     "@sveltejs/vite-plugin-svelte": "2.5.3",
     "fastestsmallesttextencoderdecoder": "^1.0.22",
     "rimraf": "^2.7.1",
