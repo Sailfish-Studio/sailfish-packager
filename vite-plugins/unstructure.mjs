@@ -6,12 +6,12 @@ import path from 'node:path';
 const MARK = '?unstructure';
 const PREFIX = 'sf-unstructure:';
 
-const unstructure = messages => {
+const flatten = messages => {
     for (const key of Object.keys(messages)) {
         const value = messages[key];
         if (value && typeof value === 'object') {
             if (value.string) messages[key] = value.string;
-            else unstructure(value);
+            else flatten(value);
         }
     }
     return messages;
@@ -32,7 +32,7 @@ export const unstructure = () => ({
         const key = id.slice(PREFIX.length).replace(/\.js$/, '');
         const file = Buffer.from(key, 'base64url').toString();
         try {
-            const parsed = unstructure(JSON.parse(fs.readFileSync(file, 'utf8')));
+            const parsed = flatten(JSON.parse(fs.readFileSync(file, 'utf8')));
             return {code: `export default ${JSON.stringify(parsed)};`, map: null};
         } catch {
             return null;
