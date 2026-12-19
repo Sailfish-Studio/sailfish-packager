@@ -149,7 +149,7 @@
     "p4": {
         "browserNotSupported": "해당 브라우저는 지원되지 않음",
         "browserNotSupportedDescription": "브라우저를 업데이트 해 주세요.",
-        "cannotAccessProject": "프로젝트 토큰에 액세스할 수 없습니다. 프로젝트가 공유되지 않았거나, 존재한 적이 없거나, ID가 잘못되었거나, 네트워크가 sailfish.studio를 차단했을 수 있습니다.",
+        "cannotAccessProject": "프로젝트 토큰에 액세스할 수 없습니다. 프로젝트가 공유되지 않았거나, 존재한 적이 없거나, ID가 잘못되었거나, 네트워크가 sailfish-studio.pages.dev를 차단했을 수 있습니다.",
         "cannotAccessProjectCaching": "최근에 공유된 프로젝트의 경우, 몇 분간 이 메시지가 계속 나타날 수 있습니다.",
         "close": "닫기",
         "description1": "Scratch 프로젝트를 HTML이나 ZIP 아카이브 파일 또는 Windows, macOS, Linux의 실행 파일로 변환합니다.",

@@ -147,7 +147,7 @@
     "p4": {
         "browserNotSupported": "Browser wordt niet ondersteund",
         "browserNotSupportedDescription": "Update je browser.",
-        "cannotAccessProject": "Geen toegang tot projecttoken. Dit betekent meestal dat het project niet gedeeld is, nooit heeft bestaan, het ID ongeldig is, of sailfish.studio wordt geblokkeerd door je netwerk.",
+        "cannotAccessProject": "Geen toegang tot projecttoken. Dit betekent meestal dat het project niet gedeeld is, nooit heeft bestaan, het ID ongeldig is, of sailfish-studio.pages.dev wordt geblokkeerd door je netwerk.",
         "cannotAccessProjectCaching": "Als het project recentelijk is gedeeld kan het een paar minuten duren voordat dit bericht verdwijnt.",
         "close": "Sluiten",
         "description1": "Zet Scratch-projecten om in HTML-bestanden, zip-archieven, of uitvoerbare programma's voor Windows, macOS, en Linux.",

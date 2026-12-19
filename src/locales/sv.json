@@ -129,7 +129,7 @@
     "p4": {
         "browserNotSupported": "Webbläsaren stöds inte",
         "browserNotSupportedDescription": "Uppdatera din webbläsare.",
-        "cannotAccessProject": "Kan inte åtkomma projektens token. Detta betyder främst att projektet är odelat, aldrig existerade, eller är ID:et felaktigt, eller blockerar ditt nätverk sailfish.studio.",
+        "cannotAccessProject": "Kan inte åtkomma projektens token. Detta betyder främst att projektet är odelat, aldrig existerade, eller är ID:et felaktigt, eller blockerar ditt nätverk sailfish-studio.pages.dev.",
         "cannotAccessProjectCaching": "Om projektet har varigt delat nyligen så kommer det ta några minuter för detta meddelande att gå bort",
         "close": "Stäng",
         "description1": "Konverterar Scratch projekt till HTML filer, zip arkiv eller program som kan köras på Windows, MacOS och Linux.",

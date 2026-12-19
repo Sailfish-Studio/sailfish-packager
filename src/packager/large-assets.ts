@@ -19,11 +19,13 @@ export interface LargeAsset {
   useBuildId?: boolean;
 }
 
-// @why 上游品牌清理：资源服务器域名集中在这里，避免散落到 packager 逻辑中。
+// @why 这些大文件（Electron / NW.js / WebView / Steamworks 二进制，单个数十到上百 MB）
+// 超出 Cloudflare Pages 的单文件上限，暂时继续从上游 TurboWarp 的 CDN 下载；全部带
+// SHA-256 校验，内容与品牌无关。后续镜像到自己的对象存储后再改这里。
 const externalFile = (name: string): string[] => [
   // Hopefully one of these URLs will not be blocked.
-  `https://packagerdata.sailfish.studio/${name}`,
-  `https://blobs.sailfish.studio/${name}`
+  `https://packagerdata.turbowarp.org/${name}`,
+  `https://blobs.turbowarp.xyz/${name}`
 ];
 
 const relativeScaffolding = (name: string): string => `scaffolding/${name}`;

@@ -163,7 +163,7 @@ Downloading shared Scratch projects can be done manually with something like thi
 
 ```js
 const id = '437419376';
-const projectMetadata = await (await fetch(`https://trampoline.sailfish.studio/api/projects/${id}`)).json();
+const projectMetadata = await (await fetch(`https://sailfish-sandbox.pages.dev/api/projects/${id}`)).json();
 const token = projectMetadata.project_token;
 const projectData = await (await fetch(`https://projects.scratch.mit.edu/${id}?token=${token}`)).arrayBuffer();
 ```
@@ -306,7 +306,7 @@ scaffolding.vm.setRuntimeOptions({fencing: false, miscLimits: false, maxClones: 
 
 // Load custom extension
 // Do this before calling loadProject() for best results.
-scaffolding.vm.extensionManager.loadExtensionURL('https://extensions.sailfish.studio/fetch.js');
+scaffolding.vm.extensionManager.loadExtensionURL('https://extensions.sailfish-studio.pages.dev/fetch.js');
 
 // Do something when the project stops
 vm.runtime.on('PROJECT_RUN_STOP', () => {

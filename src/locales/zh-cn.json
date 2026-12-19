@@ -149,7 +149,7 @@
     "p4": {
         "browserNotSupported": "不支持浏览器",
         "browserNotSupportedDescription": "请更新您的浏览器。",
-        "cannotAccessProject": "无法访问作品令牌。这通常意味着此作品未共享、不存在或 ID 无效，或者您的网络正在屏蔽 sailfish.studio。",
+        "cannotAccessProject": "无法访问作品令牌。这通常意味着此作品未共享、不存在或 ID 无效，或者您的网络正在屏蔽 sailfish-studio.pages.dev。",
         "cannotAccessProjectCaching": "如果作品刚刚分享，这条消息可能需要几分钟才消失。",
         "close": "关闭",
         "description1": "将 Scratch 作品转换为 HTML 文件、ZIP 压缩包或 Windows、MacOS 和 Linux 的可执行文件。",

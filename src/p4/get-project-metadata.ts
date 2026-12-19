@@ -10,9 +10,8 @@ const getProjectMetadata = async (id: string): Promise<{title?: string; token?: 
   try {
     const meta = (await request({
       url: [
-        // Hopefully one of these URLs won't be blocked.
-        `https://trampoline.sailfish.studio/api/projects/${id}`,
-        `https://trampoline.sailfish.studio/api/projects/${id}`
+        // Sailfish Sandbox proxies the Scratch API with caching and CORS.
+        `https://sailfish-sandbox.pages.dev/api/projects/${id}`
       ],
       type: 'json'
     })) as ProjectMetadataResponse;

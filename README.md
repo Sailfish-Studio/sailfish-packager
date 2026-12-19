@@ -1,6 +1,6 @@
 # Sailfish Studio Packager
 
-https://packager.sailfish.studio/
+https://sailfish-packager.pages.dev/
 
 Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.
 
@@ -55,7 +55,7 @@ The general layout of `src` is:
  - scaffolding: A minimal Scratch project player. These files are **template code injected into packaged projects**, so they intentionally stay as plain JavaScript. Handles most of the boring details of running Scratch projects like handling mouse inputs.
  - common: Some files used by both scaffolding and the packager.
  - addons: Optional addons such as gamepad support or pointerlock. Also template code injected into packaged projects, so they stay as plain JavaScript.
- - locales: Translations. en.json contains the original English messages. The other languages are translated by volunteers and imported by an automated script. ([you can help](https://docs.sailfish.studio/translate))
+ - locales: Translations. en.json contains the original English messages. The other languages are translated by volunteers and imported by an automated script. ([you can help](https://sailfish-docs.pages.dev/translate))
  - build: Various build-time scripts such as Vite plugins. (removed in the Vite 8 migration; the remaining Vite plugins live in `vite-plugins/`)
 
 ## Tips for forks
@@ -75,15 +75,16 @@ Note that npm is a very buggy piece of software and our dependency tree is very 
 
 ### Deployment
 
-The packager is deployed as a simple static website. You can host it anywhere by just copying the `dist` folder after a build.
+The packager is a static website: after `bun run build`, deploy `dist/` anywhere. Production is **https://sailfish-packager.pages.dev** (Cloudflare Pages free tier):
 
-We use GitHub Actions and GitHub Pages to manage our deployment. If you want to do this too:
+```bash
+bun run build
+bun run deploy:pages   # build + wrangler pages deploy (needs CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID)
+```
 
- - Fork the repository on GitHub and push your changes.
- - Go to your fork's settings on GitHub and enable GitHub Pages with the source set to GitHub Actions.
- - Go to the "Actions" tab and enable GitHub Actions if it isn't already enabled.
- - Push commits to the "master" branch.
- - In a few minutes, your site will automatically be built and deployed to GitHub Pages.
+- `static/` (referer.html, privacy.html, 404.html, examples, favicon) is copied into `dist/` via Vite's `publicDir`.
+- Large binaries (NW.js / Electron / WKWebView / Steamworks, tens to hundreds of MB) exceed the Pages per-file limit and are still fetched from TurboWarp's CDN with SHA-256 verification (`src/packager/large-assets.ts`). HTML/zip packaging works without them; Electron/NW.js/WKWebView exports depend on those downloads.
+- Project metadata comes from `https://sailfish-sandbox.pages.dev`; cloud variables default to `wss://sailfish-cloud.pages.dev`.
 
 ### Branding
 

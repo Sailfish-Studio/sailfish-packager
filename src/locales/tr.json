@@ -134,7 +134,7 @@
     "p4": {
         "browserNotSupported": "Tarayıcı desteklenmiyor",
         "browserNotSupportedDescription": "Lütfen tarayıcınızı güncelleyin.",
-        "cannotAccessProject": "Proje belirtecine erişilemiyor. Bu genellikle projenin paylaşılmadığı, hiçbir zaman var olmadığı, kimliğin geçersiz olduğu veya ağınızın sailfish.studio'u engellediği anlamına gelir.",
+        "cannotAccessProject": "Proje belirtecine erişilemiyor. Bu genellikle projenin paylaşılmadığı, hiçbir zaman var olmadığı, kimliğin geçersiz olduğu veya ağınızın sailfish-studio.pages.dev'u engellediği anlamına gelir.",
         "cannotAccessProjectCaching": "Proje yakın zamanda paylaşıldıysa bu mesajın kaybolması birkaç dakika sürebilir.",
         "close": "Kapat",
         "description1": "Scratch Projeleri Windows, macOS, ve Linux ile HTML dosyalara, zip arçivelere yada uygulamaya dönüştürebilir.",

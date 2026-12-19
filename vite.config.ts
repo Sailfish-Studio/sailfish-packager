@@ -82,6 +82,9 @@ if (target === 'scaffolding-full') {
 } else {
   config = {
     css,
+    // static/ holds referer.html, privacy.html, 404.html, example pages and the
+    // favicon; upstream copied it with a webpack plugin, Vite uses publicDir.
+    publicDir: 'static',
     plugins: [sveltePlugin, ...inlinePlugins],
     build: {outDir: 'dist', emptyOutDir: false}
   };

@@ -30,7 +30,7 @@ If this is set to an empty string, the link is removed.
 */
 
 export const APP_NAME = 'Sailfish Studio Packager';
-export const WEBSITE = 'https://packager.sailfish.studio';
+export const WEBSITE = 'https://sailfish-packager.pages.dev';
 export const COPYRIGHT_NOTICE = `Copyright (C) 2021-2024 Thomas Weber
 
 The Source Code Form of this program is available under the terms of the

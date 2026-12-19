@@ -608,7 +608,7 @@
         <input type="checkbox" bind:checked={$options.chunks.pointerlock}>
         {$_('options.pointerlock')}
       </label>
-      <a href="https://experiments.sailfish.studio/pointerlock/" target="_blank" rel="noopener noreferrer">
+      <a href="https://experiments.sailfish-studio.pages.dev/pointerlock/" target="_blank" rel="noopener noreferrer">
         {$_('options.pointerlockHelp')}
       </a>
     </div>
@@ -618,7 +618,7 @@
         <input type="checkbox" bind:checked={$options.chunks.gamepad}>
         {$_('options.gamepad')}
       </label>
-      <a href="https://sailfish.studio/addons#gamepad" target="_blank" rel="noopener noreferrer">
+      <a href="https://sailfish-studio.pages.dev/addons#gamepad" target="_blank" rel="noopener noreferrer">
         {$_('options.gamepadHelp')}
       </a>
     </div>
@@ -667,7 +667,7 @@
           <label class="option">
             {$_('options.cloudVariablesHost')}
             <!-- Examples of valid values: -->
-            <!-- wss://clouddata.sailfish.studio -->
+            <!-- wss://sailfish-cloud.pages.dev -->
             <!-- ws:localhost:8080 -->
             <input type="text" bind:value={$options.cloudVariables.cloudHost} pattern="wss?:.*">
           </label>
@@ -1048,7 +1048,7 @@
     {/if}
 
     <p>
-      <a href="https://extensions.sailfish.studio/steamworks">{$_('options.steamworksDocumentation')}</a>
+      <a href="https://extensions.sailfish-studio.pages.dev/steamworks">{$_('options.steamworksDocumentation')}</a>
     </p>
   </Section>
 {/if}

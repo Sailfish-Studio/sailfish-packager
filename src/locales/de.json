@@ -147,7 +147,7 @@
     "p4": {
         "browserNotSupported": "Dein Browser wird nicht unterstützt.",
         "browserNotSupportedDescription": "Bitte aktualisiere deinen Brower.",
-        "cannotAccessProject": "Kein Zugriff auf Projekt-Token. Dies bedeutet normalerweise, dass das Projekt nicht veröffentlicht ist, nicht existiert, die ID ungültig ist oder dein Netzwerk sailfish.studio blockiert.",
+        "cannotAccessProject": "Kein Zugriff auf Projekt-Token. Dies bedeutet normalerweise, dass das Projekt nicht veröffentlicht ist, nicht existiert, die ID ungültig ist oder dein Netzwerk sailfish-studio.pages.dev blockiert.",
         "cannotAccessProjectCaching": "Falls das Projekt erst vor kurzem veröffentlicht wurde, könnte es ein paar Minuten dauern, bis diese Nachricht nicht mehr erscheint.",
         "close": "Schließen",
         "description1": "Wandelt Scratch-Projekte in alleinstehende Dateien oder ausführbare Programme um.",

@@ -31,7 +31,7 @@ test('removes comments', () => {
             "text": "wregoiujji"
           },
           "b": {
-            "text": "Configuration for https://sailfish.studio/\nDo not edit by hand\n{\"framerate\":30,\"runtimeOptions\":{\"maxClones\":300,\"miscLimits\":false,\"fencing\":true},\"interpolation\":false,\"turbo\":false,\"hq\":true} // _twconfig_"
+            "text": "Configuration for https://sailfish-studio.pages.dev/\nDo not edit by hand\n{\"framerate\":30,\"runtimeOptions\":{\"maxClones\":300,\"miscLimits\":false,\"fencing\":true},\"interpolation\":false,\"turbo\":false,\"hq\":true} // _twconfig_"
           },
           "c": {
             "text": " // _gamepad_"
@@ -43,7 +43,7 @@ test('removes comments', () => {
   const optimized = optimizeSb3(clone(data));
   assert.deepStrictEqual(Object.values(optimized.targets[0].comments), [
     {
-      "text": "Configuration for https://sailfish.studio/\nDo not edit by hand\n{\"framerate\":30,\"runtimeOptions\":{\"maxClones\":300,\"miscLimits\":false,\"fencing\":true},\"interpolation\":false,\"turbo\":false,\"hq\":true} // _twconfig_"
+      "text": "Configuration for https://sailfish-studio.pages.dev/\nDo not edit by hand\n{\"framerate\":30,\"runtimeOptions\":{\"maxClones\":300,\"miscLimits\":false,\"fencing\":true},\"interpolation\":false,\"turbo\":false,\"hq\":true} // _twconfig_"
     },
     {
       text: " // _gamepad_"

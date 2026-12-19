@@ -53,7 +53,7 @@ Next you have to get a project file from somewhere. It can be a project.json or 
 ```js
 // Fetch a remote URL:
 const fetch = require('cross-fetch').default; // or whatever your favorite HTTP library is
-const projectData = await (await fetch('https://packager.sailfish.studio/example.sb3')).arrayBuffer();
+const projectData = await (await fetch('https://sailfish-packager.pages.dev/example.sb3')).arrayBuffer();
 
 // or use a local file:
 const fs = require('fs');
@@ -62,7 +62,7 @@ const projectData = fs.readFileSync('project.sb3');
 // or fetch a shared Scratch project:
 const fetch = require('cross-fetch').default; // or whatever your favorite HTTP library is
 const id = '437419376';
-const projectMetadata = await (await fetch(`https://trampoline.sailfish.studio/api/projects/${id}`)).json();
+const projectMetadata = await (await fetch(`https://sailfish-sandbox.pages.dev/api/projects/${id}`)).json();
 const token = projectMetadata.project_token;
 const projectData = await (await fetch(`https://projects.scratch.mit.edu/${id}?token=${token}`)).arrayBuffer();
 ```

@@ -271,8 +271,8 @@
           message={$_('select.unsharedProjectsMore')}
           values={{
             link: {
-              text: 'https://docs.sailfish.studio/unshared-projects',
-              href: 'https://docs.sailfish.studio/unshared-projects',
+              text: 'https://sailfish-docs.pages.dev/unshared-projects',
+              href: 'https://sailfish-docs.pages.dev/unshared-projects',
               newTab: true
             }
           }}

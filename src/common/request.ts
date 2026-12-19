@@ -103,8 +103,8 @@ const request = async (options: RequestOptions): Promise<unknown> => {
       }
       // We'll record this error if this is the first error, or if the current error provides more information than
       // the old error. This is useful because:
-      //  trampoline.sailfish.studio/... -> blocked by filter (appears to us as generic network error)
-      //  trampoline.sailfish.studio/... -> returns status 500
+      //  sailfish-sandbox.pages.dev/... -> blocked by filter (appears to us as generic network error)
+      //  sailfish-sandbox.pages.dev/... -> returns status 500
       // should return the HTTP error, not the generic network error.
       if (!errorToThrow || (errorToThrow instanceof UnknownNetworkError && !(e instanceof UnknownNetworkError))) {
         errorToThrow = e;

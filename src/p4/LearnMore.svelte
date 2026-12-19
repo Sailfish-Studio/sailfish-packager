@@ -4,7 +4,7 @@
   export let slug;
   export let href;
 
-  const link = slug ? `https://docs.sailfish.studio/${slug}` : href;
+  const link = slug ? `https://sailfish-docs.pages.dev/${slug}` : href;
 </script>
 
 <style>

@@ -149,7 +149,7 @@
           values={{
             embedding: {
               text: $_('p4.description2-embedding'),
-              href: 'https://docs.sailfish.studio/embedding'
+              href: 'https://sailfish-docs.pages.dev/embedding'
             }
           }}
         />
@@ -236,7 +236,7 @@
       {/if}
     </div>
     <div>
-      <a href="https://docs.sailfish.studio/packager">{$_('p4.documentation')}</a>
+      <a href="https://sailfish-docs.pages.dev/packager">{$_('p4.documentation')}</a>
     </div>
     <div>
       <SelectTheme />

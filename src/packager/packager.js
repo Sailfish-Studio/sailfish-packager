@@ -755,7 +755,7 @@ app.on('session-created', (session) => {
     });
   });
 
-  const referer = 'https://packager.sailfish.studio/referer.html#' + app.getName();
+  const referer = 'https://sailfish-packager.pages.dev/referer.html#' + app.getName();
   session.webRequest.onBeforeSendHeaders((details, callback) => {
     callback({
       requestHeaders: {
@@ -995,12 +995,10 @@ cd "$(dirname "$0")"
   }
 
   makeWebSocketProvider () {
-    // If using the default sailfish.studio server, we'll add a fallback for the sailfish.studio alias.
-    // This helps work around web filters as sailfish.studio can be blocked for games and sailfish.studio uses
-    // a problematic TLD. These are the same server and same variables, just different domain.
-    const cloudHost = this.options.cloudVariables.cloudHost === 'wss://clouddata.sailfish.studio' ? [
-      'wss://clouddata.sailfish.studio',
-      'wss://clouddata.sailfish.studio'
+    // The default Sailfish Cloud server currently has a single hostname, so the
+    // fallback list only contains it.
+    const cloudHost = this.options.cloudVariables.cloudHost === 'wss://sailfish-cloud.pages.dev' ? [
+      'wss://sailfish-cloud.pages.dev'
     ] : this.options.cloudVariables.cloudHost;
     return `new Scaffolding.Cloud.WebSocketProvider(${stringifyForInlineScript(cloudHost)}, ${stringifyForInlineScript(this.options.projectId)})`;
   }
@@ -1851,7 +1849,7 @@ Packager.DEFAULT_OPTIONS = () => ({
   },
   cloudVariables: {
     mode: 'ws',
-    cloudHost: 'wss://clouddata.sailfish.studio',
+    cloudHost: 'wss://sailfish-cloud.pages.dev',
     custom: {},
     specialCloudBehaviors: false,
     unsafeCloudBehaviors: false,
